@@ -13,12 +13,12 @@
 
 ## 깃허브에 올리기
 
-1. ZIP을 풀고 `index.html`, `.nojekyll`, `README.md`를 저장소의 최상위 폴더에 올립니다. ZIP 자체나 ZIP을 담은 상위 폴더를 올리는 방식이 아닙니다.
+1. ZIP을 풀고 `index.html`, `lib` 폴더, `.nojekyll`, `README.md`를 저장소의 최상위 폴더에 올립니다. ZIP 자체나 ZIP을 담은 상위 폴더를 올리는 방식이 아닙니다. `lib` 폴더에는 학생부 PDF 읽기와 PDF 저장에 쓰는 도구·글꼴이 들어 있으며, 그 기능을 쓸 때만 내려받습니다.
 2. 저장소 **Settings → Pages → Build and deployment → Source**에서 **Deploy from a branch**를 선택합니다.
 3. 파일을 올린 브랜치(예: `main`)와 **/(root)**를 선택하고 **Save**를 누릅니다.
 4. 배포가 완료되면 Pages에 표시되는 주소로 접속합니다. 이미 Pages를 사용한다면 기존 배포 경로의 `index.html`을 교체합니다.
 
-별도 빌드나 서버 데이터베이스는 필요하지 않습니다. 학생부 PDF나 학생별 JSON 백업은 배포 파일에 넣지 마세요.
+별도 빌드나 서버 데이터베이스는 필요하지 않습니다. 사이트 주소로 열어야 PDF 기능이 동작합니다(파일을 더블클릭해 여는 방식은 지원하지 않습니다). 학생부 PDF나 학생별 JSON 백업은 배포 파일에 넣지 마세요.
 
 설정 참고: [GitHub 공식 Pages 배포 안내](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
@@ -65,3 +65,17 @@ JSON에는 학생부에서 가져온 내용도 포함됩니다. 두 사람이 �
 기본 상황은 자체 작성한 연습문항이며 실제 대학 기출이 아닙니다. 지원 대학의 실제 면접 구성·시간·메모 허용 여부를 먼저 확인하세요. 특정 대학의 합격 점수나 공식 채점 기준을 제공하지 않습니다.
 
 형식 참고: [McMaster University MMI 안내](https://studentsuccess.mcmaster.ca/multiple-mini-interviews-mmi/), [AAMC MMI 안내](https://students-residents.aamc.org/applying-medical-school/what-it-s-participate-multiple-mini-interviews-mmis). 상황문은 위 자료의 문항을 복제하지 않았습니다.
+
+
+## 질문 삭제
+
+모든 편집과 삭제는 접속한 기기의 브라우저에만 저장됩니다. 저장소의 `index.html`(배포된 질문 원본)은 바뀌지 않습니다.
+
+- **질문 노트 → 질문 선택 · 삭제**: 질문을 골라 ‘선택한 질문 삭제’로 한꺼번에 지웁니다.
+- 질문 카드의 **질문 관리 → 삭제**, 질문 수정 창의 **이 질문 삭제**로 한 문항씩 지울 수도 있습니다.
+- 삭제하면 그 질문의 답변 메모·자기점검·교사 피드백·즐겨찾기도 함께 지웁니다. 이미 마친 연습 회차의 기록은 남습니다.
+- 기본·학과·활동 질문은 **삭제한 질문** 목록에서 다시 보이게 할 수 있습니다. 함께 지운 답변은 돌아오지 않습니다. 직접 추가한 질문은 되돌릴 수 없습니다.
+- ‘연습에서 제외’는 답변을 남긴 채 말하기 연습에서만 빼는 기능으로, 삭제와 다릅니다.
+- 삭제한 질문은 JSON 저장·공유 파일에 포함되어, 받는 사람도 같은 상태로 엽니다. 이전에 저장한 JSON도 그대로 불러올 수 있습니다.
+- ‘모든 데이터 초기화’는 삭제한 질문도 다시 보이게 합니다. ‘답변·연습 기록만 지우기’는 삭제 상태를 유지합니다.
+- 꼬리질문은 수정 창에서 줄마다 있는 **삭제** 버튼으로 하나씩 지우고, ‘꼬리질문 추가’로 늘립니다(최대 8개).
