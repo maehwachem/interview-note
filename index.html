@@ -218,7 +218,7 @@ body[data-page=practice] .main,body[data-page=mmi] .main{padding-bottom:36px}
 <a class="skip" href="#content">본문으로 바로가기</a>
 <header class="app-header" id="app-header">
 <div class="app-heading"><div class="brand"><span class="brand-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 42" fill="none"><path d="M5 3h22l7 7v28H5z" fill="#ffffff" stroke="#182a46" stroke-width="2.5"/><path d="M12 3h9v16l-4.5-3-4.5 3z" fill="#f2b544" stroke="#182a46" stroke-width="2"/><path d="M27 3v8h7M11 27h16M11 32h10" stroke="#182a46" stroke-width="2"/></svg></span><span class="brand-title" aria-label="나의 면접 연습노트">나의 면접 연습노트</span></div>
-<div class="title-tools"><button class="header-link storage-link" id="storage-info-btn" aria-haspopup="dialog" aria-controls="storage-dialog"><span id="save-state" class="save-state" role="status">이 브라우저에 자동저장</span><span class="storage-link-label">저장 안내 <span aria-hidden="true">ⓘ</span></span></button><button class="header-link" id="help-btn" aria-haspopup="dialog" aria-controls="help-dialog">도움말</button></div></div>
+<div class="title-tools"><button class="header-link storage-link" id="storage-info-btn" aria-haspopup="dialog" aria-controls="storage-dialog"><span id="save-state" class="save-state" role="status">기기 저장 꺼짐</span><span class="storage-link-label">저장 안내 <span aria-hidden="true">ⓘ</span></span></button><button class="header-link" id="finish-btn" type="button">마치기</button><button class="header-link" id="help-btn" aria-haspopup="dialog" aria-controls="help-dialog">도움말</button></div></div>
 <div class="header-file-actions"><button class="quiet-btn header-export" id="data-menu-btn">저장 · 공유</button><button class="quiet-btn header-export header-reset" id="reset-btn" aria-haspopup="dialog" aria-controls="reset-dialog">기록 지우기</button></div>
 </header>
 <div class="shell">
@@ -242,7 +242,7 @@ body[data-page=practice] .main,body[data-page=mmi] .main{padding-bottom:36px}
 <div class="utility-heading"><h2 id="storage-title">내 기록은 어디에 저장되나요?</h2><button class="quiet-btn" data-close="storage-dialog" aria-label="저장 안내 닫기">닫기 ×</button></div>
 <p class="storage-current" id="storage-detail-state" role="status"></p>
 <dl class="storage-facts">
-<div><dt>저장되는 내용</dt><dd>지원 정보, 경험, 답변, 피드백과 연습 기록이 현재 기기의 이 브라우저에 저장됩니다. 원본 학생부 PDF는 저장하지 않습니다.</dd></div>
+<div><dt>저장되는 내용</dt><dd>기본 설정에서는 입력한 내용이 열린 화면에만 남습니다. ‘내 개인 기기에서 이어 쓰기’를 켜면 지원 정보, 경험, 답변과 연습 기록이 이 브라우저에 저장됩니다. 원본 학생부 PDF는 저장하지 않습니다.</dd></div>
 <div><dt>다른 곳에서 이어 쓰려면</dt><dd>사이트 주소만 보내면 작성한 기록은 전달되지 않습니다. <strong>JSON 저장·공유</strong>로 파일을 저장해 전달하고, 받는 사람이 이 사이트의 <strong>JSON 불러오기</strong>에서 열면 이어서 수정할 수 있습니다. 자동으로 동기화되지는 않습니다.</dd></div>
 <div><dt>기록이 사라지거나 안 보일 때</dt><dd>브라우저 데이터를 지우거나 비공개 창을 닫으면 기록이 없어질 수 있습니다. 같은 기기·브라우저·사이트 주소로 접속해 주세요. 다른 곳에서 이어 쓰려면 JSON 파일을 불러오거나 복사한 기록을 붙여넣으세요. 카카오톡 등 앱 안의 브라우저와 크롬·사파리의 저장 내용은 다를 수 있습니다.</dd></div>
 <div><dt>JSON과 제출용 PDF의 차이</dt><dd><strong>JSON 파일</strong>은 수정한 질문, 학생부에서 가져온 활동, 답변, 피드백과 연습 기록을 다시 불러와 편집하는 파일입니다. <strong>제출용 PDF</strong>는 읽거나 인쇄하는 문서입니다. JSON을 불러오면 현재 기록 전체가 바뀌므로 내 기록도 먼저 저장하세요.</dd></div>
@@ -250,7 +250,8 @@ body[data-page=practice] .main,body[data-page=mmi] .main{padding-bottom:36px}
 <div class="utility-actions"><button class="btn primary" id="storage-backup">JSON 저장·공유</button><button class="btn outline" id="storage-restore">JSON 불러오기</button><button class="quiet-btn" id="storage-settings">저장 설정</button></div>
 </dialog>
 <dialog id="help-dialog" class="utility-dialog help-dialog" aria-labelledby="help-title"><div class="utility-heading"><h2 id="help-title">간단 사용법</h2><button class="quiet-btn" data-close="help-dialog" aria-label="도움말 닫기">닫기 ×</button></div><div id="help-content"></div></dialog>
-<dialog id="settings-dialog" aria-labelledby="settings-title"><h2 id="settings-title">저장 및 데이터 관리</h2><p>입력한 학생부와 답변은 브라우저 안에서 처리하며 외부 서버로 전송하지 않습니다. 다른 사람과 기록을 주고받으려면 JSON 파일을 직접 전달하세요.</p><label class="check-item"><input id="autosave-toggle" type="checkbox">이 브라우저에 자동저장</label><p class="muted" style="margin-top:14px">공용 컴퓨터에서는 자동저장을 끄세요. 저장을 끄면 이 브라우저의 저장본을 지우며, 현재 화면의 내용은 유지합니다. 다른 기기·브라우저·사이트 주소에서는 저장본이 보이지 않을 수 있으므로 JSON 파일도 따로 보관하세요.</p><div class="row between"><button class="btn" data-close="settings-dialog">닫기</button></div></dialog>
+<dialog id="finish-dialog" aria-labelledby="finish-title"><h2 id="finish-title">면접 연습 마치기</h2><p id="finish-note"></p><div class="utility-actions"><button class="btn" id="finish-export">내 기록 파일로 받기</button><button class="btn primary" id="finish-clear">이 기기에서 비우고 마치기</button><button class="quiet-btn" data-close="finish-dialog">계속 작성</button></div></dialog>
+<dialog id="settings-dialog" aria-labelledby="settings-title"><h2 id="settings-title">저장 및 데이터 관리</h2><p>입력한 학생부와 답변은 브라우저 안에서 처리하며 외부 서버로 전송하지 않습니다. 다른 사람과 기록을 주고받으려면 JSON 파일을 직접 전달하세요.</p><label class="check-item"><input id="autosave-toggle" type="checkbox">내 개인 기기에서 이어 쓰기</label><p class="muted" style="margin-top:14px">기본값은 저장 안 함입니다. 나만 쓰는 기기에서 켜세요. 저장을 끄면 이 브라우저의 저장본을 지우며, 현재 화면의 내용은 유지합니다. 다른 기기·브라우저·사이트 주소에서는 저장본이 보이지 않을 수 있으므로 JSON 파일도 따로 보관하세요.</p><div class="row between"><button class="btn" data-close="settings-dialog">닫기</button></div></dialog>
 <dialog id="export-dialog" aria-labelledby="export-title"><h2 id="export-title">문항과 리뷰를 PDF로 내보내기</h2><p>학생 답변·자기점검·문항별 교사 기록과 전체 지도 리뷰를 함께 저장합니다.</p><label class="field">포함할 문항<select id="export-scope"><option value="all">일반 면접 전체 질문 · 제외·보관 포함</option><option value="recorded">답변·자기점검·교사 기록이 있는 문항</option><option value="starred">즐겨찾기 문항</option><option value="latest">일반 면접 최근 회차 (완료 당시 기록)</option><option value="mmi">MMI · 저장한 메모와 완료 회차</option></select></label><div class="checklist"><label class="check-item"><input id="export-history" type="checkbox" checked>완료한 다른 회차의 문항·답변·리뷰도 포함</label><label class="check-item"><input id="export-activities" type="checkbox">학생부·경험 내용을 부록으로 포함</label></div><p class="small" id="export-count"></p><p class="small muted" id="export-status" role="status"></p><div class="row between"><button class="quiet-btn" data-close="export-dialog">닫기</button><div class="row"><button class="btn outline" id="export-print">인쇄로 저장</button><button class="btn" id="export-save-pdf">PDF 파일 저장</button></div></div></dialog>
 <dialog id="reset-dialog" class="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-intro">
 <div class="utility-heading"><h2 id="reset-title">무엇을 지울까요?</h2><button class="quiet-btn" data-close="reset-dialog" aria-label="기록 지우기 닫기">닫기 ×</button></div>
@@ -313,10 +314,11 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Separate accidental saves between GitHub Pages repositories; JSON format stays compatible.
 const STORAGE_SCOPE=/^https?:$/.test(location.protocol)?':web:'+location.pathname.replace(/\/index\.html?$/i,'').replace(/\/+$/,''):'';
-const KEY='interview-note-v1'+STORAGE_SCOPE, PREF='interview-note-save'+STORAGE_SCOPE;
+// Prior versions saved by default. Leave that record untouched until its owner recovers it.
+const KEY='interview-note-personal-v2'+STORAGE_SCOPE, PREF='interview-note-opt-in-v2'+STORAGE_SCOPE;
 const emptyTeacher=()=>({student:'',name:'',date:'',strengths:'',improvements:'',nextSteps:'',summary:''});
 const fresh=()=>({version:2,profile:{university:'',major:'',track:'',field:'공통'},activities:[],answers:{},stars:[],history:[],dayChecks:[],teacher:emptyTeacher(),teacherNotes:{},evidenceLinks:{},customQuestions:[],questionEdits:{},questionSnapshots:{},deletedQuestions:[],activityDrafts:{},ui:defaultUI(),mmi:freshMMI()});
-let state=fresh(),tab='records',autoSave=true,editing=null,filter='기본 질문',search='',level='전체',openAnswer=null,round=null,timerId=null,saveTimer=null;
+let state=fresh(),tab='records',autoSave=false,editing=null,filter='기본 질문',search='',level='전체',openAnswer=null,round=null,timerId=null,saveTimer=null;
 const CATS=['세부능력 및 특기사항','동아리 활동','자율·자치 활동','진로 활동','행동특성 및 종합의견','독서 연계 활동','기타'];
 const FIELDS=['공통','인문·어문','사회·경영','자연과학','공학·컴퓨터','보건·의약','교육','예체능','자유전공'];
 const CHECKS=['질문에 대한 결론을 먼저 말했다','실제 경험·자료에 근거한 사실을 말했다','내 역할과 행동을 구체적으로 말했다','결과·한계·배운 점을 설명했다','질문에 맞는 길이와 속도로 말했다'];
@@ -723,7 +725,7 @@ function setStorageStatus(status){
 }
 function save(){
  clearTimeout(saveTimer);setStorageStatus(autoSave?'saving':'off');
- saveTimer=setTimeout(()=>{try{if(autoSave){localStorage.setItem(KEY,JSON.stringify(state));setStorageStatus('saved')}else setStorageStatus('off')}catch{setStorageStatus('error')}},160);
+ saveTimer=setTimeout(()=>{try{if(autoSave && localStorage.getItem(PREF)==='on'){localStorage.setItem(KEY,JSON.stringify(state));setStorageStatus('saved')}else setStorageStatus('off')}catch{setStorageStatus('error')}},160);
 }
 
 function options(arr,value){return arr.map(x=>`<option${x===value?' selected':''}>${esc(x)}</option>`).join('')}
@@ -1613,7 +1615,7 @@ function buildMMIReport(){
 }
 
 
-function initStorage(){try{autoSave=localStorage.getItem(PREF)!=='off';const stored=localStorage.getItem(KEY);if(stored&&autoSave)state=validateData(JSON.parse(stored));setStorageStatus(autoSave?'ready':'off')}catch{autoSave=false;setStorageStatus('unreadable');toast('이 브라우저의 저장본을 읽지 못했습니다. 백업 파일이 있다면 불러오세요.')}}
+function initStorage(){try{autoSave=localStorage.getItem(PREF)==='on';const stored=localStorage.getItem(KEY);if(stored&&autoSave)state=validateData(JSON.parse(stored));setStorageStatus(autoSave?'ready':'off')}catch{autoSave=false;setStorageStatus('unreadable');toast('이 브라우저의 저장본을 읽지 못했습니다. 백업 파일이 있다면 불러오세요.')}}
 $('#backup-btn').onclick=()=>openJSONBackup();
 $('#json-download-btn').onclick=saveJSONFile;$('#json-copy-btn').onclick=copyJSONBackup;
 $('#json-select-btn').onclick=()=>{selectJSONBackup();$('#json-backup-status').textContent='전체 내용을 선택했습니다. 선택한 글을 길게 눌러 복사하거나 Ctrl+C(맥은 ⌘C)를 눌러 주세요.'};
@@ -1621,10 +1623,28 @@ $('#restore-btn').onclick=openJSONImport;$('#json-choose-file').onclick=()=>$('#
 $('#json-paste-import').onclick=()=>importJSONText($('#json-import-text').value);
 $('#settings-btn').onclick=()=>{$('#data-dialog').close();$('#autosave-toggle').checked=autoSave;$('#settings-dialog').showModal()};$$('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).close());$('#autosave-toggle').onchange=e=>{if(!e.target.checked&&!confirm('이 브라우저에 저장된 복사본을 지우고 자동저장을 끌까요? 현재 화면의 내용은 유지됩니다.')){e.target.checked=true;return}autoSave=e.target.checked;try{localStorage.setItem(PREF,autoSave?'on':'off');if(!autoSave)localStorage.removeItem(KEY);save()}catch{setStorageStatus('error');toast('브라우저 저장 설정을 변경할 수 없습니다. 백업 저장을 이용하세요.')}};
 $('#reset-btn').onclick=openResetDialog;['reset-scope-practice','reset-scope-all'].forEach(id=>$('#'+id).onchange=updateResetDialog);$('#reset-confirm').onclick=()=>applySelectedReset(false);$('#reset-backup').onclick=()=>applySelectedReset(true);$('#upload-clear').onclick=()=>{clearUpload();toast('업로드 미리보기를 비웠습니다. 이미 저장한 활동은 유지됩니다.')};$('#pdf-top-btn').onclick=()=>{$('#data-dialog').close();openExportDialog()};$('#export-scope').onchange=updateExportCount;$('#export-save-pdf').onclick=exportPDF;$('#export-print').onclick=()=>{const report=buildReport({scope:$('#export-scope').value,activities:$('#export-activities').checked,history:$('#export-history').checked});$('#print-area').innerHTML=reportHTML(report);window.print()};
-window.addEventListener('beforeunload',()=>{captureActivityDraft(false);if(autoSave)try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}});
+window.addEventListener('beforeunload',()=>{captureActivityDraft(false);if(autoSave)try{if(localStorage.getItem(PREF)==='on')localStorage.setItem(KEY,JSON.stringify(state))}catch{}});
 $$('[data-tab]').forEach(b=>b.onclick=()=>navigate(b.dataset.tab));
 $('#mmi-edit-form').onsubmit=submitMMIEditor;$('#mmi-edit-remove').onclick=removeMMIEdit;$('#question-edit-form').onsubmit=submitQuestionEditor;$('#question-edit-reset').onclick=resetQuestionEdit;$('#question-edit-delete').onclick=()=>{const id=editingQuestionId;if(!id)return;$('#question-edit-dialog').close();askDeleteQuestions([id])};$('#qdel-confirm').onclick=confirmDeleteQuestions;$('#follow-add').onclick=()=>{const ol=$('#question-edit-follow-list');if(ol.children.length>=8)return;const li=followRow();ol.appendChild(li);syncFollowUI();li.querySelector('textarea').focus()};initStorage();
 $('#data-menu-btn').onclick=()=>{captureActivityDraft();pauseTimer();$('#data-dialog').showModal()};
+$('#finish-btn').onclick=()=>{
+ captureActivityDraft(); pauseTimer();
+ $('#finish-note').textContent='필요한 기록은 먼저 파일로 받아 보관하세요. 비우고 마치면 현재 입력과 이 앱의 개인 기기 저장본을 지웁니다. 내려받은 파일은 다운로드 폴더에 남습니다.';
+ $('#finish-dialog').showModal();
+};
+$('#finish-export').onclick=()=>{ $('#finish-dialog').close(); openJSONBackup(); };
+$('#finish-clear').onclick=()=>{
+ try { localStorage.removeItem(KEY); localStorage.removeItem(PREF); }
+ catch { if(autoSave){toast('이 기기의 저장본을 지우지 못했습니다. 브라우저 저장 설정을 확인하세요.'); return;} }
+ autoSave=false; clearTimeout(saveTimer);
+ location.reload();
+};
+window.addEventListener('pageshow',event=>{if(event.persisted) location.reload();});
+window.addEventListener('storage',event=>{
+ if((event.key===PREF || event.key===null) && localStorage.getItem(PREF)!=='on' && autoSave){
+  autoSave=false; clearTimeout(saveTimer); location.reload();
+ }
+});
 $('#storage-info-btn').onclick=openStorageGuide;$('#help-btn').onclick=openHelp;
 [['storage-backup','backup-btn'],['storage-restore','restore-btn'],['storage-settings','settings-btn']].forEach(([from,to])=>$('#'+from).onclick=()=>{$('#storage-dialog').close();$('#'+to).click()});
 navigate('records',false);
